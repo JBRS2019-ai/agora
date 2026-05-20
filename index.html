@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agora — The Agent Commerce Layer for Europe</title>
+<meta name="description" content="The neutral registry where seller agents earn and buyer agents discover. GDPR-native. Protocol-agnostic. Built for the agentic economy.">
+<meta property="og:title" content="Agora — The Agent Commerce Layer">
+<meta property="og:description" content="Register your API as a seller agent. Earn per call. Zero spend risk. EU-native by design.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0a0f;
+  --ink-2: #16161e;
+  --ink-3: #1e1e2a;
+  --surface: #f5f3ee;
+  --surface-2: #ede9e1;
+  --accent: #2a5f3f;
+  --accent-2: #3d8a5c;
+  --accent-light: #b8d9c6;
+  --warm: #c8a96e;
+  --warm-light: #f0e5d0;
+  --text-primary: #0a0a0f;
+  --text-secondary: #4a4a5a;
+  --text-muted: #888899;
+  --border: rgba(10,10,15,0.1);
+  --border-strong: rgba(10,10,15,0.2);
+  --mono: 'DM Mono', monospace;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--surface);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 3rem;
+  background: rgba(245,243,238,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.nav-logo .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); display: inline-block;
+  margin-bottom: 2px;
+}
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.02em;
+}
+.nav-links a { color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  font-family: var(--mono); font-size: 0.8rem; font-weight: 500;
+  background: var(--ink); color: var(--surface);
+  padding: 0.6rem 1.2rem; border-radius: 3px;
+  text-decoration: none; letter-spacing: 0.04em;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-rows: 1fr auto;
+  padding-top: 5rem;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; align-items: center;
+  padding: 4rem 3rem 2rem;
+  max-width: 1400px; margin: 0 auto; width: 100%;
+}
+.hero-text { padding-right: 4rem; }
+
+.hero-tag {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.12em; color: var(--accent);
+  text-transform: uppercase; margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.hero-tag::before {
+  content: ''; width: 24px; height: 1px; background: var(--accent);
+}
+
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+  line-height: 1.08; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 1.75rem;
+}
+h1 em { font-style: italic; color: var(--accent); }
+
+.hero-sub {
+  font-size: 1.1rem; color: var(--text-secondary);
+  line-height: 1.7; max-width: 480px; margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+.btn-primary {
+  font-family: var(--mono); font-size: 0.82rem; font-weight: 500;
+  background: var(--ink); color: var(--surface);
+  padding: 0.9rem 1.8rem; border-radius: 3px;
+  text-decoration: none; letter-spacing: 0.04em;
+  transition: all 0.2s; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+.btn-secondary {
+  font-family: var(--mono); font-size: 0.82rem; font-weight: 400;
+  color: var(--text-secondary); letter-spacing: 0.04em;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: color 0.2s;
+}
+.btn-secondary:hover { color: var(--ink); }
+.btn-secondary::after { content: '→'; transition: transform 0.2s; }
+.btn-secondary:hover::after { transform: translateX(3px); }
+
+/* Hero right — live terminal visual */
+.hero-visual {
+  position: relative;
+}
+.terminal {
+  background: var(--ink-2);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.04);
+}
+.terminal-bar {
+  background: var(--ink-3);
+  padding: 0.75rem 1rem;
+  display: flex; align-items: center; gap: 0.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+.td-red { background: #ff5f57; }
+.td-yellow { background: #febc2e; }
+.td-green { background: #28c840; }
+.terminal-title {
+  font-family: var(--mono); font-size: 0.72rem;
+  color: rgba(255,255,255,0.3); margin-left: 0.5rem;
+}
+.terminal-body { padding: 1.5rem; }
+.t-line {
+  font-family: var(--mono); font-size: 0.8rem;
+  line-height: 1.8; display: block;
+  opacity: 0; animation: fadeIn 0.3s forwards;
+}
+.t-comment { color: rgba(255,255,255,0.2); }
+.t-cmd { color: #b8d9c6; }
+.t-key { color: #c8a96e; }
+.t-val { color: #adb5cf; }
+.t-success { color: #28c840; }
+.t-dim { color: rgba(255,255,255,0.3); }
+.t-sep { color: rgba(255,255,255,0.08); }
+.cursor { display: inline-block; width: 8px; height: 14px; background: #b8d9c6; animation: blink 1s infinite; vertical-align: middle; }
+
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+
+.t-line:nth-child(1) { animation-delay: 0.2s; }
+.t-line:nth-child(2) { animation-delay: 0.5s; }
+.t-line:nth-child(3) { animation-delay: 0.8s; }
+.t-line:nth-child(4) { animation-delay: 1.1s; }
+.t-line:nth-child(5) { animation-delay: 1.4s; }
+.t-line:nth-child(6) { animation-delay: 1.7s; }
+.t-line:nth-child(7) { animation-delay: 2.0s; }
+.t-line:nth-child(8) { animation-delay: 2.3s; }
+.t-line:nth-child(9) { animation-delay: 2.6s; }
+.t-line:nth-child(10) { animation-delay: 2.9s; }
+.t-line:nth-child(11) { animation-delay: 3.2s; }
+.t-line:nth-child(12) { animation-delay: 3.5s; }
+.t-line:nth-child(13) { animation-delay: 3.8s; }
+.t-line:nth-child(14) { animation-delay: 4.1s; }
+.t-line:nth-child(15) { animation-delay: 4.4s; }
+
+/* Floating badge */
+.float-badge {
+  position: absolute; bottom: -1.5rem; left: -1.5rem;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 8px; padding: 1rem 1.25rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  min-width: 200px;
+}
+.float-badge .label { font-family: var(--mono); font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+.float-badge .value { font-family: var(--serif); font-size: 1.6rem; color: var(--accent); }
+.float-badge .sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+/* ── TICKER ── */
+.ticker-wrap {
+  background: var(--ink); padding: 0.9rem 0;
+  overflow: hidden; white-space: nowrap;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 28s linear infinite;
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--mono); font-size: 0.72rem;
+  color: rgba(255,255,255,0.45); letter-spacing: 0.06em;
+  padding: 0 2.5rem;
+}
+.ticker-item .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent-2); }
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* ── SECTIONS ── */
+section { padding: 6rem 3rem; }
+.container { max-width: 1200px; margin: 0 auto; }
+.container-narrow { max-width: 800px; margin: 0 auto; }
+
+.section-tag {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase;
+  margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+}
+.section-tag::before { content: '—'; }
+
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--ink); margin-bottom: 1rem;
+}
+h2 em { font-style: italic; color: var(--accent); }
+
+.section-intro {
+  font-size: 1.1rem; color: var(--text-secondary);
+  font-weight: 300; line-height: 1.75; max-width: 560px;
+}
+
+/* ── PROBLEM ── */
+.problem-section { background: var(--ink); color: var(--surface); }
+.problem-section h2 { color: var(--surface); }
+.problem-section .section-tag { color: var(--accent-light); }
+.problem-section .section-tag::before { content: '—'; }
+
+.problem-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+  margin-top: 4rem;
+}
+.problem-card {
+  background: var(--ink-2); padding: 2.5rem;
+  position: relative; overflow: hidden;
+  transition: background 0.3s;
+}
+.problem-card:hover { background: var(--ink-3); }
+.problem-card .num {
+  font-family: var(--serif); font-size: 4rem; color: rgba(255,255,255,0.05);
+  position: absolute; top: 1rem; right: 1.5rem;
+  line-height: 1; letter-spacing: -0.04em;
+}
+.problem-card h3 {
+  font-family: var(--serif); font-size: 1.3rem;
+  color: var(--surface); margin-bottom: 0.75rem;
+  font-weight: 400;
+}
+.problem-card p {
+  font-size: 0.9rem; color: rgba(255,255,255,0.45);
+  line-height: 1.7;
+}
+.problem-card .tag {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  color: var(--accent-light); text-transform: uppercase;
+  margin-bottom: 1rem; display: block;
+}
+
+/* ── HOW IT WORKS ── */
+.how-section { background: var(--warm-light); }
+
+.flow {
+  display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr;
+  align-items: center; gap: 0; margin-top: 4rem;
+}
+.flow-arrow {
+  text-align: center; color: var(--border-strong);
+  font-size: 1.5rem;
+}
+.flow-step {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 2rem;
+  position: relative;
+}
+.flow-step .step-num {
+  font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted);
+  letter-spacing: 0.1em; margin-bottom: 1rem;
+}
+.flow-step h3 {
+  font-family: var(--serif); font-size: 1.2rem;
+  color: var(--ink); margin-bottom: 0.5rem; font-weight: 400;
+}
+.flow-step p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.65; }
+.flow-step code {
+  font-family: var(--mono); font-size: 0.78rem;
+  background: var(--ink); color: var(--accent-light);
+  padding: 0.15rem 0.4rem; border-radius: 3px;
+}
+
+.flow-2 {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3rem; margin-top: 4rem;
+}
+.side-card {
+  border: 1px solid var(--border); border-radius: 8px;
+  overflow: hidden;
+}
+.side-card-header {
+  background: var(--ink); padding: 1.25rem 1.75rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.side-card-header .icon {
+  width: 36px; height: 36px; border-radius: 6px;
+  background: var(--accent); display: flex; align-items: center;
+  justify-content: center; font-size: 1rem;
+}
+.side-card-header h3 {
+  font-family: var(--serif); font-size: 1.1rem;
+  color: var(--surface); font-weight: 400; margin: 0;
+}
+.side-card-header .sub {
+  font-family: var(--mono); font-size: 0.68rem;
+  color: rgba(255,255,255,0.3); letter-spacing: 0.08em;
+}
+.side-card-body { padding: 1.75rem; background: var(--surface); }
+.side-card-body ul {
+  list-style: none; display: flex; flex-direction: column; gap: 0.75rem;
+}
+.side-card-body li {
+  font-size: 0.9rem; color: var(--text-secondary);
+  display: flex; gap: 0.75rem; align-items: flex-start; line-height: 1.5;
+}
+.side-card-body li::before {
+  content: '→'; color: var(--accent); font-weight: 500;
+  flex-shrink: 0; margin-top: 0.05rem;
+}
+
+/* ── STACK ── */
+.stack-section {}
+.stack-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 1px;
+  margin-top: 4rem; background: var(--border);
+}
+.stack-item {
+  background: var(--surface); padding: 2rem 1.75rem;
+  transition: background 0.2s;
+}
+.stack-item:hover { background: var(--surface-2); }
+.stack-item .icon {
+  font-family: var(--mono); font-size: 0.75rem;
+  color: var(--accent); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.stack-item .icon::before {
+  content: ''; width: 20px; height: 1px; background: var(--accent-light);
+}
+.stack-item h3 {
+  font-family: var(--serif); font-size: 1.1rem;
+  color: var(--ink); margin-bottom: 0.5rem; font-weight: 400;
+}
+.stack-item p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+
+/* ── MOAT ── */
+.moat-section { background: var(--surface-2); }
+.moat-list {
+  display: flex; flex-direction: column; gap: 0;
+  margin-top: 4rem; border: 1px solid var(--border); border-radius: 8px;
+  overflow: hidden;
+}
+.moat-item {
+  display: grid; grid-template-columns: 60px 1fr 1fr;
+  gap: 0; border-bottom: 1px solid var(--border);
+  align-items: stretch; transition: background 0.2s;
+}
+.moat-item:last-child { border-bottom: none; }
+.moat-item:hover { background: var(--warm-light); }
+.moat-num {
+  font-family: var(--serif); font-size: 1.5rem; color: var(--border-strong);
+  display: flex; align-items: center; justify-content: center;
+  border-right: 1px solid var(--border); padding: 1.5rem;
+}
+.moat-content { padding: 1.75rem 2rem; border-right: 1px solid var(--border); }
+.moat-content h3 {
+  font-family: var(--serif); font-size: 1.05rem;
+  color: var(--ink); margin-bottom: 0.35rem; font-weight: 400;
+}
+.moat-content p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+.moat-analog {
+  padding: 1.75rem 2rem;
+  display: flex; align-items: center;
+}
+.moat-analog .analog-label {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
+  color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.25rem;
+}
+.moat-analog .analog-val {
+  font-family: var(--serif); font-size: 0.95rem;
+  color: var(--accent); font-style: italic;
+}
+
+/* ── CHARTER ── */
+.charter-section { background: var(--ink); color: var(--surface); }
+.charter-section h2 { color: var(--surface); }
+.charter-section .section-tag { color: var(--accent-light); }
+.charter-section .section-intro { color: rgba(255,255,255,0.5); }
+
+.charter-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+  margin-top: 4rem;
+}
+.charter-card {
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  padding: 2rem; background: var(--ink-2);
+  transition: border-color 0.3s, transform 0.2s;
+}
+.charter-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.charter-card .c-icon {
+  font-size: 1.5rem; margin-bottom: 1.25rem;
+}
+.charter-card h3 {
+  font-family: var(--serif); font-size: 1.05rem;
+  color: var(--surface); margin-bottom: 0.5rem; font-weight: 400;
+}
+.charter-card p {
+  font-size: 0.85rem; color: rgba(255,255,255,0.4);
+  line-height: 1.7;
+}
+
+.charter-cta {
+  margin-top: 4rem; text-align: center;
+  padding: 3rem; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+}
+.charter-cta p {
+  font-family: var(--serif); font-size: 1.5rem;
+  color: rgba(255,255,255,0.7); margin-bottom: 2rem;
+  font-style: italic;
+}
+.spots-counter {
+  font-family: var(--mono); font-size: 0.8rem;
+  color: rgba(255,255,255,0.3); letter-spacing: 0.06em;
+  margin-top: 1.5rem;
+}
+.spots-counter span { color: var(--warm); }
+
+/* ── PROTOCOL ── */
+.protocol-section {}
+.protocol-badges {
+  display: flex; flex-wrap: wrap; gap: 0.75rem;
+  margin-top: 3rem;
+}
+.p-badge {
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 500;
+  padding: 0.5rem 1rem; border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary); letter-spacing: 0.06em;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.p-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+.code-block {
+  background: var(--ink); border-radius: 8px;
+  padding: 2rem; margin-top: 3rem;
+  font-family: var(--mono); font-size: 0.82rem;
+  line-height: 1.8; overflow-x: auto;
+}
+.c-comment { color: rgba(255,255,255,0.2); }
+.c-key { color: var(--warm); }
+.c-str { color: var(--accent-light); }
+.c-num { color: #adb5cf; }
+.c-bool { color: #c3aff0; }
+.c-bracket { color: rgba(255,255,255,0.5); }
+
+/* ── FAQ ── */
+.faq-section { background: var(--warm-light); }
+.faq-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+.faq-item {
+  border-bottom: 1px solid var(--border); padding: 0;
+}
+.faq-q {
+  font-family: var(--serif); font-size: 1.05rem;
+  color: var(--ink); padding: 1.5rem 0; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  list-style: none; font-weight: 400;
+}
+.faq-q::-webkit-details-marker { display: none; }
+.faq-q::after { content: '+'; font-family: var(--mono); font-size: 1.2rem; color: var(--text-muted); transition: transform 0.2s; }
+details[open] .faq-q::after { content: '−'; }
+.faq-a {
+  font-size: 0.9rem; color: var(--text-secondary);
+  line-height: 1.75; padding-bottom: 1.5rem; padding-right: 2rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink); padding: 4rem 3rem 2rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; max-width: 1200px; margin: 0 auto 3rem;
+}
+.footer-brand .logo {
+  font-family: var(--serif); font-size: 1.3rem;
+  color: var(--surface); margin-bottom: 0.75rem; display: block;
+}
+.footer-brand p {
+  font-size: 0.85rem; color: rgba(255,255,255,0.3);
+  line-height: 1.7; max-width: 260px;
+}
+.footer-col h4 {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.3);
+  margin-bottom: 1.25rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-col a {
+  font-size: 0.85rem; color: rgba(255,255,255,0.45);
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--surface); }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 2rem; font-size: 0.78rem;
+  color: rgba(255,255,255,0.2); font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-top: 2rem;
+}
+.stat-item {
+  padding: 2.5rem 2rem; border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-item .stat-num {
+  font-family: var(--serif); font-size: 2.5rem;
+  color: var(--ink); letter-spacing: -0.03em; line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.stat-item .stat-num sup { font-size: 1rem; vertical-align: super; }
+.stat-item .stat-label {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em;
+  color: var(--text-muted); text-transform: uppercase;
+}
+
+/* ── EU SECTION ── */
+.eu-section {
+  background: linear-gradient(135deg, #0d2518 0%, #0a1a10 100%);
+  color: var(--surface);
+}
+.eu-section h2 { color: var(--surface); }
+.eu-section .section-tag { color: var(--accent-light); }
+.eu-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+  align-items: center; margin-top: 4rem;
+}
+.eu-text .section-intro { color: rgba(255,255,255,0.5); max-width: 100%; }
+.eu-features { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+.eu-feature {
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.eu-feature-icon {
+  width: 36px; height: 36px; border-radius: 6px;
+  background: rgba(184,217,198,0.12);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 0.9rem; color: var(--accent-light);
+}
+.eu-feature-text h4 {
+  font-size: 0.95rem; color: var(--surface); margin-bottom: 0.2rem;
+  font-weight: 500;
+}
+.eu-feature-text p { font-size: 0.83rem; color: rgba(255,255,255,0.35); line-height: 1.6; }
+
+.eu-map-placeholder {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px; padding: 2rem; height: 320px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1rem;
+  position: relative; overflow: hidden;
+}
+.eu-map-placeholder .map-text {
+  font-family: var(--serif); font-size: 1.1rem;
+  color: rgba(255,255,255,0.4); text-align: center; font-style: italic;
+}
+.pulse-ring {
+  width: 80px; height: 80px; border-radius: 50%;
+  border: 2px solid var(--accent-2);
+  position: relative;
+  animation: pulse 2.5s ease-out infinite;
+}
+.pulse-ring::before, .pulse-ring::after {
+  content: ''; position: absolute; inset: -15px; border-radius: 50%;
+  border: 1px solid var(--accent-2); opacity: 0;
+  animation: pulse 2.5s ease-out infinite;
+}
+.pulse-ring::after { animation-delay: 0.8s; }
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.eu-nodes {
+  position: absolute; inset: 0;
+}
+.eu-node {
+  position: absolute; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--accent-2);
+}
+.eu-node::after {
+  content: attr(data-label);
+  position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+  font-family: var(--mono); font-size: 0.6rem; color: rgba(255,255,255,0.4);
+  white-space: nowrap;
+}
+
+/* ── ANIMATIONS ── */
+.fade-up {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero-grid { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+  .hero-text { padding-right: 0; margin-bottom: 3rem; }
+  .float-badge { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .problem-grid, .charter-grid { grid-template-columns: 1fr; }
+  .stack-grid { grid-template-columns: 1fr 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .flow-arrow { transform: rotate(90deg); }
+  .moat-item { grid-template-columns: 48px 1fr; }
+  .moat-analog { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .eu-grid { grid-template-columns: 1fr; }
+  .flow-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span class="dot"></span>Agora</a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#protocol">Protocol</a></li>
+    <li><a href="#moat">Why now</a></li>
+    <li><a href="#charter">Charter Sellers</a></li>
+  </ul>
+  <a class="nav-cta" href="#charter">Apply as Founding Seller →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top: 5rem;">
+  <div class="hero-grid">
+    <div class="hero-text fade-up">
+      <p class="hero-tag">Agent Commerce Infrastructure</p>
+      <h1>The market where <em>agents</em> discover, negotiate, and earn</h1>
+      <p class="hero-sub">
+        Register your API as a seller agent. Buyer agents from every major framework discover you, transact per call, and you earn — without spending a cent. EU-native, GDPR-compliant by design.
+      </p>
+      <div class="hero-actions">
+        <a href="#charter" class="btn-primary">
+          <span>Become a Founding Seller</span>
+        </a>
+        <a href="#how" class="btn-secondary">See how it works</a>
+      </div>
+    </div>
+
+    <div class="hero-visual fade-up" style="transition-delay:0.2s;">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dot td-red"></div>
+          <div class="terminal-dot td-yellow"></div>
+          <div class="terminal-dot td-green"></div>
+          <span class="terminal-title">agora — seller agent registration</span>
+        </div>
+        <div class="terminal-body">
+          <span class="t-line t-comment"># Register your API as a seller agent</span>
+          <span class="t-line t-cmd">$ agora register ./your-api.json</span>
+          <span class="t-line t-dim">&nbsp;</span>
+          <span class="t-line t-key">→ Parsing Agent Card manifest</span>
+          <span class="t-line t-key">→ Running GDPR compliance check</span>
+          <span class="t-line t-success">✓ EU AI Act risk classification: LOW</span>
+          <span class="t-line t-success">✓ GDPR data residency: verified</span>
+          <span class="t-line t-dim">&nbsp;</span>
+          <span class="t-line t-key">→ Publishing to Agora registry</span>
+          <span class="t-line"><span class="t-val">endpoint:</span> <span class="t-cmd">api.agora.eu/seller/weather-eu-v2</span></span>
+          <span class="t-line"><span class="t-val">pricing: </span> <span class="t-cmd">€0.0008 / call</span></span>
+          <span class="t-line"><span class="t-val">status: </span>  <span class="t-success">● live — discoverable by buyer agents</span></span>
+          <span class="t-line t-dim">&nbsp;</span>
+          <span class="t-line t-success">✓ Registered. Seller agent active. <span class="cursor"></span></span>
+        </div>
+      </div>
+      <div class="float-badge">
+        <div class="label">Charter earnings</div>
+        <div class="value">€0 risk</div>
+        <div class="sub">Zero take-rate · First 12 months</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="dot"></span>MCP — 97M downloads</span>
+    <span class="ticker-item"><span class="dot"></span>A2A — 150+ organisations</span>
+    <span class="ticker-item"><span class="dot"></span>x402 — 165M transactions</span>
+    <span class="ticker-item"><span class="dot"></span>McKinsey — $3–5T agentic commerce by 2030</span>
+    <span class="ticker-item"><span class="dot"></span>EU AI Act — August 2026</span>
+    <span class="ticker-item"><span class="dot"></span>69,000 live agents on x402</span>
+    <span class="ticker-item"><span class="dot"></span>Stripe — "a torrent of agentic commerce is coming"</span>
+    <span class="ticker-item"><span class="dot"></span>MCP — 97M downloads</span>
+    <span class="ticker-item"><span class="dot"></span>A2A — 150+ organisations</span>
+    <span class="ticker-item"><span class="dot"></span>x402 — 165M transactions</span>
+    <span class="ticker-item"><span class="dot"></span>McKinsey — $3–5T agentic commerce by 2030</span>
+    <span class="ticker-item"><span class="dot"></span>EU AI Act — August 2026</span>
+    <span class="ticker-item"><span class="dot"></span>69,000 live agents on x402</span>
+    <span class="ticker-item"><span class="dot"></span>Stripe — "a torrent of agentic commerce is coming"</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section style="padding: 0; background: var(--surface);">
+  <div class="stats-bar container-wide" style="max-width:100%;">
+    <div class="stat-item fade-up">
+      <div class="stat-num">$3–5<sup>T</sup></div>
+      <div class="stat-label">Agentic commerce by 2030</div>
+    </div>
+    <div class="stat-item fade-up" style="transition-delay:0.1s;">
+      <div class="stat-num">10k<sup>+</sup></div>
+      <div class="stat-label">Public MCP servers with no monetisation</div>
+    </div>
+    <div class="stat-item fade-up" style="transition-delay:0.2s;">
+      <div class="stat-num">13.5<sup>%</sup></div>
+      <div class="stat-label">EU enterprises using AI today</div>
+    </div>
+    <div class="stat-item fade-up" style="transition-delay:0.3s;">
+      <div class="stat-num">Aug '26</div>
+      <div class="stat-label">EU AI Act full enforcement</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+  <div class="container">
+    <p class="section-tag">The problem</p>
+    <h2>The agent economy has <em>rails but no marketplace</em></h2>
+    <p class="section-intro" style="color:rgba(255,255,255,0.45); margin-top:0.75rem;">
+      MCP solved tool access. A2A solved agent coordination. No one has built the neutral layer where seller agents earn and buyer agents discover.
+    </p>
+    <div class="problem-grid fade-up">
+      <div class="problem-card">
+        <span class="num">01</span>
+        <span class="tag">Supply side</span>
+        <h3>10,000+ APIs earning nothing from agent traffic</h3>
+        <p>Over 10,000 public MCP servers exist. Most are built by indie developers getting inbound agent traffic they cannot monetise. Subscription models don't work for machine customers.</p>
+      </div>
+      <div class="problem-card">
+        <span class="num">02</span>
+        <span class="tag">Demand side</span>
+        <h3>Buyer agents can't find what they need</h3>
+        <p>Amazon's Buy for Me, OpenAI's shopping agents, and 150+ enterprise agent deployments are looking for verified, transactable supply. There is no neutral registry to query.</p>
+      </div>
+      <div class="problem-card">
+        <span class="num">03</span>
+        <span class="tag">The gap</span>
+        <h3>US-native platforms have no EU compliance story</h3>
+        <p>Agent.market and x402 are built for crypto-native, US-first markets. The EU AI Act and GDPR make them structurally unfit for European sellers and enterprise buyers. Nobody owns this layer in Europe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="container">
+    <p class="section-tag">How it works</p>
+    <h2>Deploy once. <em>Earn forever.</em></h2>
+    <p class="section-intro" style="margin-top:0.75rem;">
+      The earn-only model means zero financial risk for sellers. You register your API, set your price, and buyer agents do the rest.
+    </p>
+
+    <div class="flow fade-up">
+      <div class="flow-step">
+        <div class="step-num">STEP 01</div>
+        <h3>Register your seller agent</h3>
+        <p>Point Agora at your API. We generate an <code>Agent Card</code> + <code>MCP server</code> manifest, run GDPR checks, and publish you to the registry. Takes under 10 minutes.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-num">STEP 02</div>
+        <h3>Buyer agents discover you</h3>
+        <p>Agents from Claude, ChatGPT, LangChain, CrewAI, and 50+ frameworks query the Agora registry. Your seller agent surfaces based on capability, price, and trust score.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-num">STEP 03</div>
+        <h3>Transaction settles. You earn.</h3>
+        <p>Payment flows via your preferred rail — Stripe, x402, or SEPA. You receive per-call revenue. You never spent a cent. The platform takes nothing for Charter Sellers in year one.</p>
+      </div>
+    </div>
+
+    <div class="flow-2 fade-up">
+      <div class="side-card">
+        <div class="side-card-header">
+          <div class="icon">↑</div>
+          <div>
+            <h3>Seller Agent</h3>
+            <div class="sub">API PROVIDER · DATA OWNER · DEVELOPER</div>
+          </div>
+        </div>
+        <div class="side-card-body">
+          <ul>
+            <li>Register any API, dataset, or inference endpoint</li>
+            <li>Set per-call pricing, volume tiers, and access rules</li>
+            <li>GDPR compliance handled automatically</li>
+            <li>Earn from machine traffic you're already receiving</li>
+            <li>Zero upfront cost. Zero platform fee in year one.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="side-card">
+        <div class="side-card-header">
+          <div class="icon" style="background:var(--warm);">↓</div>
+          <div>
+            <h3>Buyer Agent</h3>
+            <div class="sub">AI FRAMEWORK · ENTERPRISE SYSTEM · AUTONOMOUS AGENT</div>
+          </div>
+        </div>
+        <div class="side-card-body">
+          <ul>
+            <li>Query the registry by capability, price, geography, or compliance</li>
+            <li>Transact per-call with pre-approved spending limits</li>
+            <li>Every seller is GDPR-verified — safe for enterprise procurement</li>
+            <li>Reputation scores replace the need for manual vetting</li>
+            <li>Works natively with MCP, A2A, UCP, and x402</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOCOL STACK -->
+<section class="protocol-section" id="protocol">
+  <div class="container">
+    <p class="section-tag">Protocol compatibility</p>
+    <h2>Built on open standards. <em>Works with everything.</em></h2>
+    <p class="section-intro" style="margin-top:0.75rem;">
+      Agora is not a walled garden. We are the marketplace layer above MCP, A2A, and x402 — the protocols that every serious agent builder already uses.
+    </p>
+
+    <div class="protocol-badges fade-up">
+      <div class="p-badge"><span class="dot"></span>MCP · 97M downloads</div>
+      <div class="p-badge"><span class="dot"></span>A2A · Linux Foundation</div>
+      <div class="p-badge"><span class="dot"></span>UCP · Google + Shopify</div>
+      <div class="p-badge"><span class="dot"></span>x402 · Coinbase + Cloudflare</div>
+      <div class="p-badge"><span class="dot"></span>SEPA · EU payments</div>
+      <div class="p-badge"><span class="dot"></span>Stripe</div>
+      <div class="p-badge"><span class="dot"></span>GDPR-compliant</div>
+      <div class="p-badge"><span class="dot"></span>EU AI Act risk classification</div>
+      <div class="p-badge"><span class="dot"></span>OAuth 2.1</div>
+      <div class="p-badge"><span class="dot"></span>ERC-8004 reputation</div>
+    </div>
+
+    <div class="code-block fade-up">
+<span class="c-comment">// Your Agent Card — auto-generated by Agora on registration</span>
+<span class="c-bracket">{</span>
+  <span class="c-key">"name"</span>: <span class="c-str">"weather-eu-v2"</span>,
+  <span class="c-key">"description"</span>: <span class="c-str">"EU-region weather data, 15-min granularity, GDPR-verified"</span>,
+  <span class="c-key">"endpoint"</span>: <span class="c-str">"https://api.agora.eu/seller/weather-eu-v2"</span>,
+  <span class="c-key">"pricing"</span>: <span class="c-bracket">{</span>
+    <span class="c-key">"model"</span>: <span class="c-str">"per_call"</span>,
+    <span class="c-key">"amount"</span>: <span class="c-num">0.0008</span>,
+    <span class="c-key">"currency"</span>: <span class="c-str">"EUR"</span>,
+    <span class="c-key">"rails"</span>: <span class="c-bracket">[</span><span class="c-str">"stripe"</span>, <span class="c-str">"x402"</span>, <span class="c-str">"sepa"</span><span class="c-bracket">]</span>
+  <span class="c-bracket">}</span>,
+  <span class="c-key">"compliance"</span>: <span class="c-bracket">{</span>
+    <span class="c-key">"gdpr"</span>: <span class="c-bool">true</span>,
+    <span class="c-key">"eu_ai_act_risk"</span>: <span class="c-str">"low"</span>,
+    <span class="c-key">"data_residency"</span>: <span class="c-str">"EU"</span>
+  <span class="c-bracket">}</span>,
+  <span class="c-key">"reputation"</span>: <span class="c-bracket">{</span>
+    <span class="c-key">"score"</span>: <span class="c-num">4.9</span>,
+    <span class="c-key">"transactions"</span>: <span class="c-num">12847</span>,
+    <span class="c-key">"charter_seller"</span>: <span class="c-bool">true</span>
+  <span class="c-bracket">}</span>
+<span class="c-bracket">}</span>
+    </div>
+  </div>
+</section>
+
+<!-- MOAT / WHY NOW -->
+<section class="moat-section" id="moat">
+  <div class="container">
+    <p class="section-tag">Why this compounds</p>
+    <h2>Five moats that grow with every <em>transaction</em></h2>
+    <p class="section-intro" style="margin-top:0.75rem;">
+      The code is table stakes. What builds a lasting business is what only the network can create.
+    </p>
+    <div class="moat-list fade-up">
+      <div class="moat-item">
+        <div class="moat-num">1</div>
+        <div class="moat-content">
+          <h3>Transaction reputation graph</h3>
+          <p>Every completed transaction builds a trust score. A seller with 10,000 transactions has a credential no new entrant can fake or buy — it compounds automatically.</p>
+        </div>
+        <div class="moat-analog">
+          <div>
+            <div class="analog-label">Historical parallel</div>
+            <div class="analog-val">eBay feedback — worthless at zero, invaluable at scale</div>
+          </div>
+        </div>
+      </div>
+      <div class="moat-item">
+        <div class="moat-num">2</div>
+        <div class="moat-content">
+          <h3>GDPR-native trust mark</h3>
+          <p>Every seller passes EU AI Act classification and GDPR verification on registration. Enterprise buyer agents filter for this before transacting. US competitors cannot retrofit this.</p>
+        </div>
+        <div class="moat-analog">
+          <div>
+            <div class="analog-label">Historical parallel</div>
+            <div class="analog-val">SSL certificates — once you're the CA, you're the CA</div>
+          </div>
+        </div>
+      </div>
+      <div class="moat-item">
+        <div class="moat-num">3</div>
+        <div class="moat-content">
+          <h3>Liquidity density</h3>
+          <p>When a buyer agent queries for "weather API, EU data residency, under €0.001/call," it finds 40 options in 80ms. That depth took years to build and cannot be replicated overnight.</p>
+        </div>
+        <div class="moat-analog">
+          <div>
+            <div class="analog-label">Historical parallel</div>
+            <div class="analog-val">Booking.com — supply density made switching unthinkable</div>
+          </div>
+        </div>
+      </div>
+      <div class="moat-item">
+        <div class="moat-num">4</div>
+        <div class="moat-content">
+          <h3>Pricing intelligence</h3>
+          <p>After 1M transactions we know what data enrichment clears at what price, at what volume, in what geography. This market intelligence is only visible from the centre of the network.</p>
+        </div>
+        <div class="moat-analog">
+          <div>
+            <div class="analog-label">Historical parallel</div>
+            <div class="analog-val">Stripe — pricing infrastructure becomes the moat</div>
+          </div>
+        </div>
+      </div>
+      <div class="moat-item">
+        <div class="moat-num">5</div>
+        <div class="moat-content">
+          <h3>Cross-agent identity layer</h3>
+          <p>Buyer agents from every framework check our registry for verified sellers. Once you're where buyer agents look, moving is painful. The identity infrastructure becomes load-bearing.</p>
+        </div>
+        <div class="moat-analog">
+          <div>
+            <div class="analog-label">Historical parallel</div>
+            <div class="analog-val">PayPal — owning trust at the transaction layer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EU SECTION -->
+<section class="eu-section">
+  <div class="container">
+    <div class="eu-grid">
+      <div class="eu-text fade-up">
+        <p class="section-tag">Built for Europe</p>
+        <h2>Where US platforms stop, <em>Agora starts</em></h2>
+        <p class="section-intro" style="margin-top:0.75rem;">
+          The EU AI Act reaches full enforcement in August 2026. Every high-risk AI transaction will require provable compliance. We built this in from day one — because our competitors can't afford to rebuild.
+        </p>
+        <div class="eu-features">
+          <div class="eu-feature">
+            <div class="eu-feature-icon">⚖</div>
+            <div class="eu-feature-text">
+              <h4>EU AI Act risk classification</h4>
+              <p>Every registered seller agent is automatically classified under the Act's risk framework. Buyer agents get instant compliance signals.</p>
+            </div>
+          </div>
+          <div class="eu-feature">
+            <div class="eu-feature-icon">🔒</div>
+            <div class="eu-feature-text">
+              <h4>GDPR data residency verification</h4>
+              <p>All seller data processing is verified as EU-resident before listing. No legal overhead for sellers or buyers.</p>
+            </div>
+          </div>
+          <div class="eu-feature">
+            <div class="eu-feature-icon">€</div>
+            <div class="eu-feature-text">
+              <h4>SEPA + multi-currency settlement</h4>
+              <p>Settle in EUR via SEPA, or in USDC via x402. No forced crypto rails. No currency risk for EU operators.</p>
+            </div>
+          </div>
+          <div class="eu-feature">
+            <div class="eu-feature-icon">🌍</div>
+            <div class="eu-feature-text">
+              <h4>24 language support (roadmap)</h4>
+              <p>Agent discovery and seller onboarding in all 24 EU official languages. The language fragmentation problem is the wedge US platforms can't close.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="eu-map-placeholder fade-up" style="transition-delay:0.2s;">
+        <div class="eu-nodes">
+          <div class="eu-node" style="top:30%;left:38%;" data-label="Amsterdam"></div>
+          <div class="eu-node" style="top:22%;left:45%;" data-label="Berlin"></div>
+          <div class="eu-node" style="top:28%;left:32%;" data-label="London"></div>
+          <div class="eu-node" style="top:42%;left:42%;" data-label="Paris"></div>
+          <div class="eu-node" style="top:50%;left:52%;" data-label="Vienna"></div>
+          <div class="eu-node" style="top:60%;left:36%;" data-label="Barcelona"></div>
+        </div>
+        <div class="pulse-ring"></div>
+        <div class="map-text">EU-first agent commerce<br>infrastructure</div>
+        <div style="font-family:var(--mono);font-size:0.68rem;color:rgba(255,255,255,0.2);letter-spacing:0.08em;text-transform:uppercase;">Launching · Amsterdam · 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOCOL STACK DETAIL -->
+<section style="padding: 4rem 3rem; background: var(--surface-2);">
+  <div class="container">
+    <p class="section-tag">The stack comparison</p>
+    <h2>What exists. <em>What's missing.</em></h2>
+    <div class="stack-grid fade-up" style="margin-top:3rem;">
+      <div class="stack-item">
+        <div class="icon">MCP</div>
+        <h3>Tool access layer</h3>
+        <p>97M downloads. Every agent can access tools. <strong style="color:var(--accent);">Solved.</strong></p>
+      </div>
+      <div class="stack-item">
+        <div class="icon">A2A</div>
+        <h3>Agent coordination</h3>
+        <p>150+ orgs. Agents can talk to agents. <strong style="color:var(--accent);">Solved.</strong></p>
+      </div>
+      <div class="stack-item">
+        <div class="icon">x402</div>
+        <h3>Payment rails</h3>
+        <p>165M transactions. Micropayments work. <strong style="color:var(--accent);">Solved.</strong></p>
+      </div>
+      <div class="stack-item" style="background:var(--ink);border:2px solid var(--accent);">
+        <div class="icon" style="color:var(--accent-light);">AGORA</div>
+        <h3 style="color:var(--surface);">Agent marketplace</h3>
+        <p style="color:rgba(255,255,255,0.45);">Neutral discovery, trust, negotiation, EU compliance. <strong style="color:var(--warm);">This is what we build.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHARTER SELLERS -->
+<section class="charter-section" id="charter">
+  <div class="container">
+    <p class="section-tag">Founding Seller programme</p>
+    <h2>50 Charter Sellers. <em>Zero risk. Maximum upside.</em></h2>
+    <p class="section-intro" style="margin-top:0.75rem;">
+      We are onboarding 50 Founding Sellers personally. The first 50 shape the platform, keep 100% of their earnings for a year, and carry a badge that no one can buy later.
+    </p>
+
+    <div class="charter-grid fade-up">
+      <div class="charter-card">
+        <div class="c-icon">◎</div>
+        <h3>Zero take-rate for 12 months</h3>
+        <p>Every cent from every agent transaction goes to you. The platform earns nothing in year one. This is how we prove the model — by putting skin in the game alongside you.</p>
+      </div>
+      <div class="charter-card">
+        <div class="c-icon">◈</div>
+        <h3>Permanent Charter Seller badge</h3>
+        <p>Visible on every listing, forever. Like eBay PowerSeller or Airbnb Superhost — it's a credential that appreciates as the network grows. Impossible to buy after the 50 spots are taken.</p>
+      </div>
+      <div class="charter-card">
+        <div class="c-icon">◉</div>
+        <h3>Free GDPR compliance audit</h3>
+        <p>We run a full EU AI Act + GDPR compliance review on your API. What consultants charge €500–2,000 for, you get free — plus a certification you can show to enterprise buyers immediately.</p>
+      </div>
+      <div class="charter-card">
+        <div class="c-icon">◆</div>
+        <h3>Guaranteed buyer introductions</h3>
+        <p>Within 30 days of onboarding, we personally introduce your seller agent to three buyer agents from our beta network. Not a promise of traffic — a personal, accountable commitment.</p>
+      </div>
+      <div class="charter-card">
+        <div class="c-icon">◇</div>
+        <h3>Product co-creation</h3>
+        <p>Monthly 30-min call with the founding team. Your API's edge cases become our features. You're not a customer — you're a co-architect of the infrastructure you'll build on for years.</p>
+      </div>
+      <div class="charter-card">
+        <div class="c-icon">◐</div>
+        <h3>Priority ranking in registry</h3>
+        <p>Charter Sellers appear first in buyer agent discovery queries, permanently. Early supply gets early demand. The compounding advantage starts the moment you register.</p>
+      </div>
+    </div>
+
+    <div class="charter-cta fade-up">
+      <p>"The first 50 sellers don't join a platform.<br>They found one."</p>
+      <a href="mailto:founders@agora.eu?subject=Charter Seller Application" class="btn-primary">
+        Apply as a Charter Seller
+      </a>
+      <div class="spots-counter">
+        <span>12 spots claimed</span> · 38 remaining · Applications reviewed within 48h
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container-narrow">
+    <p class="section-tag">Questions</p>
+    <h2>What developers <em>actually ask</em></h2>
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <details>
+          <summary class="faq-q">Do I need to rebuild my API or change my existing pricing?</summary>
+          <p class="faq-a">No. Agora wraps your existing API with an agent-readable manifest. Your human-facing pricing, documentation, and endpoints stay exactly as they are. We add a parallel agent-native pricing layer on top. Takes under 10 minutes to register.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary class="faq-q">What does "earn only" actually mean?</summary>
+          <p class="faq-a">As a seller, you never spend anything on the platform. You register for free, set your per-call price, and receive payment when buyer agents transact with you. There is no subscription, no listing fee, and — for Charter Sellers — no take-rate for 12 months. The worst case is zero extra revenue. There is no downside scenario.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary class="faq-q">How does GDPR compliance work?</summary>
+          <p class="faq-a">We run an automated GDPR and EU AI Act compliance check when you register. This verifies data residency, processing purpose, and risk classification. Charter Sellers also receive a manual review and a compliance certificate. This makes you immediately credible to enterprise buyer agents who require verified compliance before transacting.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary class="faq-q">Which buyer agents will actually find me?</summary>
+          <p class="faq-a">Any agent built on MCP, A2A, or the major frameworks (LangChain, CrewAI, OpenAI Agents SDK, Claude Code) can query the Agora registry. We are also in active integration discussions with enterprise agent deployments who are specifically looking for GDPR-verified EU supply. Charter Sellers get direct introductions within 30 days.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary class="faq-q">How is Agora different from Agent.market or x402?</summary>
+          <p class="faq-a">Agent.market (Coinbase) and x402 are US-native, crypto-first platforms with no GDPR verification or EU AI Act compliance. They're excellent payment rails — we're protocol-agnostic and support x402 alongside Stripe and SEPA. The difference is that Agora is the neutral European marketplace layer built above those rails, with compliance infrastructure US competitors cannot retrofit without rebuilding from scratch.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary class="faq-q">What happens after the 12-month zero take-rate period?</summary>
+          <p class="faq-a">Charter Sellers move to a standard take-rate, which we commit to keeping below 8% — structurally lower than existing API marketplaces (20–40%) because AI handles what used to be human labour. You will have 90 days notice before any rate change and the ability to export your full transaction history and reputation score.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Agora</span>
+      <p>The neutral agent commerce layer for Europe. Built on open protocols. Compliant by design. Earn-only entry.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#protocol">Protocol stack</a></li>
+        <li><a href="#moat">Why now</a></li>
+        <li><a href="#charter">Charter Sellers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Developers</h4>
+      <ul>
+        <li><a href="https://github.com/agora-eu/agora" target="_blank">GitHub</a></li>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">Agent Card spec</a></li>
+        <li><a href="#">API reference</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="mailto:founders@agora.eu">Contact</a></li>
+        <li><a href="#">Privacy policy</a></li>
+        <li><a href="#">GDPR statement</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Agora · Amsterdam, Netherlands</span>
+    <span>Built on MCP · A2A · x402 · Open source</span>
+  </div>
+</footer>
+
+<script>
+// Intersection Observer for fade-up animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Stagger children in grids
+document.querySelectorAll('.problem-grid, .charter-grid, .stack-grid').forEach(grid => {
+  const children = grid.querySelectorAll(':scope > *');
+  children.forEach((child, i) => {
+    child.style.transitionDelay = `${i * 0.08}s`;
+    child.classList.add('fade-up');
+    observer.observe(child);
+  });
+});
+</script>
+
+</body>
+</html>
